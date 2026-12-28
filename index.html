@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer sizes · pixels, bleed and what fits a DL envelope</title>
+<meta name="title-en" data-title-en="Flyer sizes · pixels, bleed and what fits a DL envelope" data-title-ar="مقاسات الفلاير · البكسل والقطع وإيه اللي يدخل مظروف DL">
+<meta name="description" content="Every standard flyer size with the exact pixels it needs at your print resolution, the size with bleed, and which fold gets it into a DL envelope. Computed in your browser.">
+<link rel="canonical" href="https://ehabgmagency-del.github.io/flyer-sizes/">
+<meta property="og:title" content="Flyer sizes · pixels, bleed and what fits a DL envelope">
+<meta property="og:description" content="Standard flyer sizes in mm, inches and pixels at any print resolution, plus the fold that gets each one into a DL envelope.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<style>
+  .ph2{font-size:16.5px;margin:0 0 14px;letter-spacing:-.2px}
+  .panel+.panel{margin-top:18px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row2{grid-template-columns:1fr}}
+  .tblwrap{overflow-x:auto;margin:0 -6px}
+  table.sizes{width:100%;border-collapse:collapse;font-size:14px}
+  table.sizes th,table.sizes td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+  table.sizes th{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  table.sizes tbody tr{cursor:pointer}
+  table.sizes tbody tr:hover{background:var(--soft)}
+  table.sizes td.n{font-variant-numeric:tabular-nums}
+  .yes{color:var(--ok);font-weight:600}
+  .no{color:var(--mut)}
+  .note{font-size:13px;color:var(--mut);margin:14px 0 0;max-width:640px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Flyer sizes","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert standard flyer sizes to the pixels they need at any print resolution, add bleed, and see which fold gets each size into a DL envelope.","url":"https://ehabgmagency-del.github.io/flyer-sizes/","publisher":{"@type":"Organization","name":"EhabGM & El7elm","url":"https://www.ehabgmagency.online"}}
+</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="./"><i></i> Flyer sizes</a>
+  <nav>
+    <a href="https://www.ehabgmagency.online" data-en="EhabGM" data-ar="EhabGM">EhabGM</a>
+    <button class="lang" id="langBtn">العربية</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1 data-en="Every flyer size, the pixels it needs, and what fits a DL envelope"
+      data-ar="كل مقاسات الفلاير، البكسل اللي محتاجه، وإيه اللي يدخل مظروف DL">Every flyer size, the pixels it needs, and what fits a DL envelope</h1>
+  <p class="sub" data-en="Pick a standard size or type your own. You get the exact pixels at the resolution you print at, the file size with bleed, and the fold that gets it into a DL envelope. Nothing is uploaded · it all runs in your browser."
+     data-ar="اختار مقاس معروف أو اكتب مقاسك. هتلاقي البكسل بالظبط على الدقة اللي بتطبع بيها، ومقاس الملف مع القطع، والقفلة اللي تدخّله مظروف DL. مفيش حاجة بتترفع · كله بيشتغل جوه المتصفح.">Pick a standard size or type your own. You get the exact pixels at the resolution you print at, the file size with bleed, and the fold that gets it into a DL envelope. Nothing is uploaded · it all runs in your browser.</p>
+
+  <div class="panel">
+    <div class="row2">
+      <div class="field" style="margin:0">
+        <label for="dpi" data-en="Resolution (DPI)" data-ar="الدقة (نقطة/بوصة)">Resolution (DPI)</label>
+        <select id="dpi">
+          <option value="300" selected data-en="300 · offset and digital print" data-ar="300 · طباعة أوفست وديجيتال">300 · offset and digital print</option>
+          <option value="200" data-en="200 · large format, viewed from further" data-ar="200 · مقاسات كبيرة، بتتشاف من بعيد">200 · large format, viewed from further</option>
+          <option value="150" data-en="150 · draft proof" data-ar="150 · بروفة مبدئية">150 · draft proof</option>
+          <option value="72" data-en="72 · screen only" data-ar="72 · للشاشة بس">72 · screen only</option>
+        </select>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="bleed" data-en="Bleed on each side (mm)" data-ar="القطع من كل ناحية (مم)">Bleed on each side (mm)</label>
+        <input type="number" id="bleed" min="0" max="10" step="0.5" value="3">
+      </div>
+    </div>
+    <p class="hint" data-en="These two settings drive both converters and the table." data-ar="الإعدادين دول بيحركوا الحسابين والجدول.">These two settings drive both converters and the table.</p>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2 class="ph2" data-en="From millimetres to pixels" data-ar="من المللي إلى البكسل">From millimetres to pixels</h2>
+    <div class="row2">
+      <div class="field"><label for="wmm" data-en="Width (mm)" data-ar="العرض (مم)">Width (mm)</label><input type="number" id="wmm" min="1" step="1" value="148"></div>
+      <div class="field"><label for="hmm" data-en="Height (mm)" data-ar="الطول (مم)">Height (mm)</label><input type="number" id="hmm" min="1" step="1" value="210"></div>
+    </div>
+    <div class="out" id="outMm" aria-live="polite"></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2 class="ph2" data-en="From pixels to millimetres" data-ar="من البكسل إلى المللي">From pixels to millimetres</h2>
+    <div class="row2">
+      <div class="field"><label for="wp" data-en="Width (pixels)" data-ar="العرض (بكسل)">Width (pixels)</label><input type="number" id="wp" min="1" step="1" value="2480"></div>
+      <div class="field"><label for="hp" data-en="Height (pixels)" data-ar="الطول (بكسل)">Height (pixels)</label><input type="number" id="hp" min="1" step="1" value="3508"></div>
+    </div>
+    <div class="out" id="outPx" aria-live="polite"></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h2 class="ph2" data-en="Standard flyer sizes" data-ar="مقاسات الفلاير المعروفة">Standard flyer sizes</h2>
+    <div class="tblwrap">
+      <table class="sizes">
+        <thead><tr>
+          <th data-en="Size" data-ar="المقاس">Size</th>
+          <th data-en="Trim (mm)" data-ar="نهائي (مم)">Trim (mm)</th>
+          <th data-en="Trim (in)" data-ar="نهائي (بوصة)">Trim (in)</th>
+          <th data-en="Pixels at 300" data-ar="بكسل على 300">Pixels at 300</th>
+          <th data-en="With 3 mm bleed" data-ar="مع 3 مم قطع">With 3 mm bleed</th>
+          <th data-en="Into a DL envelope" data-ar="داخل مظروف DL">Into a DL envelope</th>
+        </tr></thead>
+        <tbody id="sizesBody"></tbody>
+      </table>
+    </div>
+    <p class="note" data-en="A DL envelope is 110 × 220 mm. The last column tests each size against 107 × 217 mm, leaving 3 mm of clearance inside the envelope. Click a row to load that size into the converter above."
+       data-ar="مظروف DL مقاسه 110 × 220 مم. العمود الأخير بيختبر كل مقاس على 107 × 217 مم، سايب 3 مم فراغ جوه المظروف. اضغط على أي صف ينزل المقاس في الحساب اللي فوق.">A DL envelope is 110 × 220 mm. The last column tests each size against 107 × 217 mm, leaving 3 mm of clearance inside the envelope. Click a row to load that size into the converter above.</p>
+  </div>
+
+  <section class="explain">
+    <h2 data-en="Why the pixel count changes with the size" data-ar="ليه عدد البكسل بيتغير مع المقاس">Why the pixel count changes with the size</h2>
+    <p data-en="A flyer has a physical size; a picture has only pixels. What connects them is density: DPI is how many pixels sit in one inch. So the pixels a format needs are its size in inches multiplied by the resolution. The same 2000-pixel-wide photo is a sharp A6 and a soft A3, not because the file changed, but because the same pixels are spread over more paper. That is why the numbers in the table are not a preference: they are each format's size converted at 300 DPI, the density where photos and small text stay continuous at arm's length."
+       data-ar="الفلاير له مقاس حقيقي على الورق، والصورة ملهاش غير بكسل. اللي بيربط بينهم هو الكثافة: النقطة/بوصة هي عدد البكسل في البوصة الواحدة. يعني البكسل اللي الفرمت محتاجه = مقاسه بالبوصة × الدقة. نفس الصورة اللي عرضها 2000 بكسل تطلع نضيفة على A6 وباهتة على A3، مش لأن الملف اتغير، لكن لأن نفس البكسل اتفرش على ورق أكتر. عشان كده أرقام الجدول مش رأي: هي مقاس كل فرمت محوّل على 300 نقطة/بوصة، وهي الكثافة اللي الصور والنص الصغير بيبانوا فيها متصلين على مسافة الإيد.">A flyer has a physical size; a picture has only pixels. What connects them is density: DPI is how many pixels sit in one inch. So the pixels a format needs are its size in inches multiplied by the resolution. The same 2000-pixel-wide photo is a sharp A6 and a soft A3, not because the file changed, but because the same pixels are spread over more paper. That is why the numbers in the table are not a preference: they are each format's size converted at 300 DPI, the density where photos and small text stay continuous at arm's length.</p>
+    <h2 style="margin-top:26px" data-en="Why DL decides the size" data-ar="ليه DL هو اللي بيحدد المقاس">Why DL decides the size</h2>
+    <p data-en="DL is the envelope a flyer is usually posted in: 110 × 220 mm, a third of A4. That one fact sets the useful flyer sizes. An A4 sheet folded in three becomes 99 × 210 mm and slides in; an A5 sheet folded in half becomes 105 × 148 mm and fits too; an A6 goes in flat. Sizes that need no fold, or one fold, cost less to finish, which is why the DL flyer and the A5 are the two that show up most. The table checks every size against 107 × 217 mm rather than the outside of the envelope, because paper does not always land in the middle."
+       data-ar="DL هو المظروف اللي الفلاير بيتبعت فيه عادة: 110 × 220 مم، تلت ورقة A4. الحقيقة دي لوحدها بتحدد المقاسات المفيدة. ورقة A4 بتتقفل تلاتة تبقى 99 × 210 مم وتدخل، وA5 بتتقفل نصين تبقى 105 × 148 مم وتدخل كمان، وA6 بيدخل من غير قفل. المقاسات اللي مش محتاجة قفل أو محتاجة قفلة واحدة تكلفتها أقل في التشطيب، عشان كده فلاير DL وفلاير A5 هما الأكتر انتشارًا. الجدول بيختبر كل مقاس على 107 × 217 مم مش على مقاس المظروف من بره، لأن الورق مش دايمًا بينزل في النص.">DL is the envelope a flyer is usually posted in: 110 × 220 mm, a third of A4. That one fact sets the useful flyer sizes. An A4 sheet folded in three becomes 99 × 210 mm and slides in; an A5 sheet folded in half becomes 105 × 148 mm and fits too; an A6 goes in flat. Sizes that need no fold, or one fold, cost less to finish, which is why the DL flyer and the A5 are the two that show up most. The table checks every size against 107 × 217 mm rather than the outside of the envelope, because paper does not always land in the middle.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <div><b>EhabGM &amp; El7elm</b> · <span data-en="printing, design and brand studio in Helwan, Cairo. Delivery across Greater Cairo, shipping to every governorate in Egypt." data-ar="مطبعة واستوديو تصميم وهوية في حلوان، القاهرة. توصيل لكل القاهرة الكبرى وشحن لكل محافظات مصر.">printing, design and brand studio in Helwan, Cairo. Delivery across Greater Cairo, shipping to every governorate in Egypt.</span></div>
+    <div><a href="https://www.ehabgmagency.online/order" data-en="Get a quote →" data-ar="اطلب عرض سعر ←">Get a quote →</a></div>
+  </div>
+  <div style="margin-top:14px;font-size:13px"><a href="https://www.ehabgmagency.online">ehabgmagency.online</a> · <span>WhatsApp +20 1022679250</span> · <a href="mailto:ehab@ehabgm.space">ehab@ehabgm.space</a></div>
+
+  <div class="credit" data-en="Made by EhabGM" data-ar="صنع بواسطة EhabGM">Made by EhabGM</div>
+</div></footer>
+<script src="i18n.js"></script>
+<script>
+(function(){
+  var SIZES=[
+    {id:'4x6',    en:'4 × 6 in',   ar:'4 × 6 بوصة', w:102, h:152},
+    {id:'a7',     en:'A7',         ar:'A7',          w:74,  h:105},
+    {id:'a6',     en:'A6',         ar:'A6',          w:105, h:148},
+    {id:'5x7',    en:'5 × 7 in',   ar:'5 × 7 بوصة', w:127, h:178},
+    {id:'dl',     en:'DL flyer',   ar:'فلاير DL',    w:99,  h:210},
+    {id:'a5',     en:'A5',         ar:'A5',          w:148, h:210},
+    {id:'sq148',  en:'Square 148', ar:'مربع 148',    w:148, h:148},
+    {id:'a4',     en:'A4',         ar:'A4',          w:210, h:297},
+    {id:'sq210',  en:'Square 210', ar:'مربع 210',    w:210, h:210},
+    {id:'letter', en:'US Letter',  ar:'US Letter',   w:216, h:279},
+    {id:'a3',     en:'A3',         ar:'A3',          w:297, h:420}
+  ];
+  SIZES.sort(function(a,b){return a.w*a.h-b.w*b.h;});
+  var DL_W=107, DL_H=217, MM=25.4;
+  var D={
+    withBleed:{en:'File size with bleed',ar:'مقاس الملف مع القطع'},
+    trimOnly:{en:'Trim size, no bleed',ar:'المقاس النهائي بدون قطع'},
+    printsAt:{en:'Prints at',ar:'بيطبع على'},
+    pxInFile:{en:'Pixels in the file',ar:'بكسل الملف'},
+    largest:{en:'Largest size it fills',ar:'أكبر مقاس بيملاه'},
+    nextUp:{en:'Next size up',ar:'المقاس اللي بعده'},
+    beyond:{en:'past the table',ar:'أكبر من الجدول'},
+    flat:{en:'Flat',ar:'من غير قفل'},
+    half:{en:'Fold in half',ar:'قفلة نصين'},
+    tri:{en:'Tri-fold',ar:'قفلة تلاتة'},
+    quarter:{en:'Fold in quarters',ar:'قفلة أربعة'},
+    none:{en:'No fold fits',ar:'مفيش قفلة تدخله'},
+    tight:{en:'tight',ar:'مزنوق'},
+    at300:{en:'at 300 DPI',ar:'على 300 نقطة'},
+    justUnder:{en:'just under 300 DPI',ar:'أقل من 300 نقطة بشويش'},
+    dpiAt:{en:'DPI at this size',ar:'الدقة على المقاس ده'},
+    copy:{en:'Send this to your printer',ar:'ابعت السطر ده للمطبعة'},
+    px:{en:'px',ar:'بكسل'},
+    mm:{en:'mm',ar:'مم'},
+    in:{en:'in',ar:'بوصة'},
+    mp:{en:'megapixels',ar:'ميغابكسل'}
+  };
+  var state={dpi:300, bleed:3, w:148, h:210, pw:2480, ph:3508};
+
+  var outMm=document.getElementById('outMm'), outPx=document.getElementById('outPx'), body=document.getElementById('sizesBody');
+  function L(){return document.documentElement.lang==='ar'?'ar':'en';}
+  function t(k){return D[k][L()];}
+  function isoNums(s){return String(s).replace(/(\d[\d.,\u00d7\u2013\-]*(?:\s?(?:mm|px|DPI|in))?)/g,'\u2066$1\u2069');}
+  function pxOf(mm,dpi){return Math.round(mm/MM*dpi);}
+  function n0(v){return Math.round(v).toLocaleString('en-US');}
+  function n1(v){var r=Math.round(v*10)/10;return (r%1===0)?String(r):r.toFixed(1);}
+  function kpi(label,value,small){
+    return '<div class="kpi"><span>'+label+'</span><strong><bdi>'+value+'</bdi></strong><small>'+isoNums(small)+'</small></div>';
+  }
+  function fits(w,h,W,H){return (w<=W&&h<=H)||(h<=W&&w<=H);}
+  function fold(w,h){
+    if(fits(w,h,DL_W,DL_H)) return {k:'flat', w:w, h:h};
+    var a=Math.min(w,h), b=Math.max(w,h);
+    var half=[a, Math.ceil(b/2)];
+    if(fits(half[0],half[1],DL_W,DL_H)) return {k:'half', w:half[0], h:half[1]};
+    var t1=[Math.ceil(w/3),h], t2=[w,Math.ceil(h/3)];
+    if(fits(t1[0],t1[1],DL_W,DL_H)) return {k:'tri', w:t1[0], h:t1[1]};
+    if(fits(t2[0],t2[1],DL_W,DL_H)) return {k:'tri', w:t2[0], h:t2[1]};
+    var q=[Math.ceil(a/2), Math.ceil(b/2)];
+    if(fits(q[0],q[1],DL_W,DL_H)) return {k:'quarter', w:q[0], h:q[1]};
+    return {k:'none'};
+  }
+  function effDpi(s, pw, ph){
+    var bw=(s.w+2*state.bleed)/MM, bh=(s.h+2*state.bleed)/MM;
+    return Math.min(pw/bw, ph/bh);
+  }
+
+  function renderMm(){
+    var bw=state.w+2*state.bleed, bh=state.h+2*state.bleed;
+    var fw=pxOf(bw,state.dpi), fh=pxOf(bh,state.dpi);
+    var tw=pxOf(state.w,state.dpi), th=pxOf(state.h,state.dpi);
+    var mp=(fw*fh)/1e6;
+    var line = L()==='ar'
+      ? 'مقاس: '+n1(state.w)+'×'+n1(state.h)+' مم + '+n1(state.bleed)+' مم قطع من كل ناحية\nمقاس الملف: '+n0(fw)+'×'+n0(fh)+' بكسل على '+state.dpi+' نقطة/بوصة\nالمقاس النهائي: '+n0(tw)+'×'+n0(th)+' بكسل\nبوصة: '+n1(bw/MM)+'×'+n1(bh/MM)+' بوصة مع القطع'
+      : 'Size: '+n1(state.w)+'×'+n1(state.h)+' mm + '+n1(state.bleed)+' mm bleed on each side\nFile size: '+n0(fw)+'×'+n0(fh)+' px at '+state.dpi+' DPI\nTrim: '+n0(tw)+'×'+n0(th)+' px\nInches: '+n1(bw/MM)+'×'+n1(bh/MM)+' in with bleed';
+    outMm.innerHTML =
+      '<div class="kpis">'+
+        kpi(t('withBleed'), n0(fw)+' × '+n0(fh), t('px')+' · '+state.dpi+' DPI')+
+        kpi(t('trimOnly'), n0(tw)+' × '+n0(th), t('px'))+
+        kpi(t('printsAt'), n1(bw)+' × '+n1(bh), t('mm')+' · '+n1(bw/MM)+' × '+n1(bh/MM)+' '+t('in'))+
+        kpi(t('pxInFile'), n1(mp), t('mp'))+
+      '</div>'+
+      '<p class="hint" style="margin-top:16px">'+t('copy')+'</p>'+
+      '<pre>'+isoNums(line)+'</pre>';
+  }
+
+  function renderPx(){
+    var pw=state.pw, ph=state.ph;
+    var wmm=pw/300*MM, hmm=ph/300*MM;
+    var best=null, next=null;
+    for(var i=0;i<SIZES.length;i++){
+      var e=effDpi(SIZES[i],pw,ph);
+      if(e>=300){ best={s:SIZES[i], dpi:e}; }
+      else if(best && !next){ next={s:SIZES[i], dpi:e}; }
+    }
+    var bestTxt = best ? best.s[L()] : '—';
+    var bestSmall = best ? (t('at300')+' · '+n0(pxOf(best.s.w+2*state.bleed,300))+' × '+n0(pxOf(best.s.h+2*state.bleed,300))+' '+t('px')) : '';
+    var nextTxt, nextSmall;
+    if(next){ nextTxt=next.s[L()]; nextSmall=Math.round(next.dpi)+' DPI'; }
+    else { nextTxt=t('beyond'); nextSmall=''; }
+    outPx.innerHTML =
+      '<div class="kpis">'+
+        kpi(t('printsAt'), n1(wmm)+' × '+n1(hmm), t('mm')+' · 300 DPI')+
+        kpi(t('largest'), bestTxt, bestSmall)+
+        kpi(t('nextUp'), nextTxt, nextSmall)+
+      '</div>';
+  }
+
+  function renderTable(){
+    body.innerHTML='';
+    SIZES.forEach(function(s){
+      var f=fold(s.w,s.h);
+      var fw=pxOf(s.w+2*state.bleed,state.dpi), fh=pxOf(s.h+2*state.bleed,state.dpi);
+      var foldTxt, foldCls;
+      if(f.k==='none'){ foldTxt=t('none'); foldCls='no'; }
+      else {
+        foldTxt=t(f.k)+(f.k==='flat'?'':' · <bdi>'+f.w+'×'+f.h+'</bdi>');
+        var s1=Math.min(DL_W-f.w,DL_H-f.h), s2=Math.min(DL_W-f.h,DL_H-f.w);
+        if(Math.max(s1,s2)<2) foldTxt+=' · '+t('tight');
+        foldCls='yes';
+      }
+      var tr=document.createElement('tr');
+      tr.setAttribute('data-id',s.id);
+      tr.innerHTML =
+        '<td><b>'+s[L()]+'</b></td>'+
+        '<td class="n"><bdi>'+s.w+' × '+s.h+'</bdi></td>'+
+        '<td class="n"><bdi>'+n1(s.w/MM)+' × '+n1(s.h/MM)+'</bdi></td>'+
+        '<td class="n"><bdi>'+n0(pxOf(s.w,300))+' × '+n0(pxOf(s.h,300))+'</bdi></td>'+
+        '<td class="n"><bdi>'+n0(fw)+' × '+n0(fh)+'</bdi></td>'+
+        '<td class="'+foldCls+'">'+foldTxt+'</td>';
+      tr.onclick=function(){ loadSize(s); };
+      body.appendChild(tr);
+    });
+  }
+
+  function loadSize(s){
+    state.w=s.w; state.h=s.h;
+    document.getElementById('wmm').value=s.w;
+    document.getElementById('hmm').value=s.h;
+    renderMm();
+    outMm.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  function renderAll(){ renderMm(); renderPx(); renderTable(); }
+
+  document.getElementById('dpi').onchange=function(){ state.dpi=+this.value||300; renderAll(); };
+  document.getElementById('bleed').oninput=function(){ var v=parseFloat(this.value); state.bleed=(isNaN(v)?0:Math.max(0,Math.min(10,v))); renderAll(); };
+  document.getElementById('wmm').oninput=function(){ state.w=Math.max(1,+this.value||1); renderMm(); };
+  document.getElementById('hmm').oninput=function(){ state.h=Math.max(1,+this.value||1); renderMm(); };
+  document.getElementById('wp').oninput=function(){ state.pw=Math.max(1,+this.value||1); renderPx(); };
+  document.getElementById('hp').oninput=function(){ state.ph=Math.max(1,+this.value||1); renderPx(); };
+  document.addEventListener('langchange',renderAll);
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('size')){
+    var hit=SIZES.filter(function(s){return s.id===q.get('size');})[0];
+    if(hit){ state.w=hit.w; state.h=hit.h; document.getElementById('wmm').value=hit.w; document.getElementById('hmm').value=hit.h; }
+  }
+  if(q.get('dpi')){ state.dpi=+q.get('dpi')||300; document.getElementById('dpi').value=String(state.dpi); }
+  renderAll();
+})();
+</script>
+</body></html>
